@@ -13,7 +13,7 @@ export function CareerPreview(){
  const preview=PREVIEWS[role];const correct=choice===preview.answer;
  const chooseRole=(index:number)=>{setRole(index);setChoice(null);};
  return <aside className="fs-career-preview" aria-labelledby="career-preview-title">
-  <div className="fs-preview-heading"><span className="fs-preview-kicker"><Compass size={16} aria-hidden="true"/> YOUR CAREER, TEST DRIVE INCLUDED</span><h2 id="career-preview-title">Take the seat.<br/>Make the call.</h2><p>Try a career in 30 seconds.</p></div>
+  <div className="fs-preview-heading"><span className="fs-preview-kicker"><Compass size={16} aria-hidden="true"/> YOUR CAREER, TEST DRIVE INCLUDED</span><h2 id="career-preview-title" tabIndex={-1}>Take the seat.<br/>Make the call.</h2><p>Try a career in 30 seconds.</p></div>
   <div className="fs-preview-body">
    <div className="fs-preview-roles" role="group" aria-label="Choose a career preview">{PREVIEWS.map((p,i)=><button type="button" key={p.label} aria-pressed={i===role} onClick={()=>chooseRole(i)}>{p.label}</button>)}</div>
    <p className="fs-preview-role">YOUR ROLE <strong>{preview.role}</strong></p>

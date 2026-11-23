@@ -16,9 +16,15 @@ export function Home({onTour}:{onTour:()=>void}){
     <p className="ac-eyebrow">Your first seat at the table</p>
     <h1>Your first seat<br/>in <em>finance</em> starts here.</h1>
     <p className="fs-home-deck">Explore careers in finance and consulting, learn the basics in plain English, and try the work for yourself. No experience or connections required.</p>
-    <p>Find a path that interests you, then experience the work before deciding what fits.</p>
-    <div className="ac-actions"><LinkButton to="quiz">Take the 8-question career quiz</LinkButton></div>
-    <a className="ac-text-link" href="#careers">Already know what interests you? Explore career paths <ArrowRight size={16}/></a>
+    <div className="ac-actions">
+     <LinkButton to="quiz">Find my career · 8 questions</LinkButton>
+     <button className="ac-button secondary" onClick={()=>{const title=document.getElementById('career-preview-title');title?.focus();title?.scrollIntoView({block:'center'});}}>Try a 30-second work sample</button>
+    </div>
+    <p className="ac-meta">Fictional training data · No experience or account required</p>
+   </div>
+   <CareerPreview/>
+  </section>
+  <FounderCareerIntro/>
     <div className="fs-direct-work" aria-labelledby="fs-direct-work-title">
      <h2 id="fs-direct-work-title">Choose the work you want to try</h2>
      <div className="fs-work-link-list">
@@ -29,11 +35,6 @@ export function Home({onTour}:{onTour:()=>void}){
       <a href="#day/consulting-operations-supply-chain-consulting"><span>Operations Consulting</span><strong>Solve a client delivery problem</strong><ArrowRight size={16} aria-hidden="true"/></a>
      </div>
     </div>
-    <p className="ac-meta">Fictional training data · No experience or account required</p>
-   </div>
-   <CareerPreview/>
-  </section>
-  <FounderCareerIntro/>
   <section className="fs-first-steps" aria-labelledby="fs-first-steps-title"><div className="fs-first-steps-heading"><p className="ac-eyebrow">A simple way in</p><h2 id="fs-first-steps-title">Start with curiosity. Build with practice.</h2><p>Four clear steps. No finance background needed.</p></div><div className="fs-first-steps-list"><a href="#quiz"><span>01 / DISCOVER</span><strong>Find your direction</strong><p>Take the career quiz or explore paths directly.</p><ArrowRight size={18}/></a><a href="#learn"><span>02 / UNDERSTAND</span><strong>Learn the basics</strong><p>Understand the language of finance with everyday examples.</p><ArrowRight size={18}/></a><a href="#start/desk"><span>03 / PRACTICE</span><strong>Try the work</strong><p>Make decisions in a realistic guided work sample.</p><ArrowRight size={18}/></a><a href="#my-learning"><span>04 / GROW</span><strong>Keep your progress</strong><p>Return to lessons and continue learning.</p><ArrowRight size={18}/></a></div></section>
   <section className="fs-home-careers" aria-label="Explore career paths"><div className="fs-editorial-row"><div><p className="ac-eyebrow">Find the work that interests you</p><h2>There’s more than <br/>one way in.</h2></div><div><p>Follow money through a business, investigate a mismatch, analyze data, or help a client solve a problem. Career profiles show the work and the tradeoffs.</p><div className="ac-actions"><LinkButton to="careers" secondary>Explore finance careers</LinkButton><LinkButton to="careers/consulting" secondary>Explore consulting careers</LinkButton></div><a className="ac-text-link" href="#quiz">Not sure yet? Try the career discovery quiz →</a></div></div><CareerCategories/></section>
   <section className="ac-section"><div className="ac-section-heading"><div><p className="ac-eyebrow">Build a foundation</p><h2>Foundations for every career.</h2></div><a className="ac-text-link" href="#learn">All learning paths →</a></div><FoundationDirectory/><details className="fs-shared-tracks"><summary>Browse the four shared foundation tracks</summary><div className="fs-path-list">{TRACKS.map((t,i)=>{const ls=LESSONS.filter(l=>l.track===t.id&&l.level==='Beginner');const done=ls.filter(l=>progress.lessons[l.id]?.completed).length;return <a key={t.id} href={`#learn/${t.id}`}><span className="ac-index">0{i+1}</span><h3>{t.title}</h3><p>{t.description}</p><span className="ac-meta">{done?`${done} / ${ls.length} beginner lessons complete`:'Beginner to advanced'}</span><ArrowRight size={18}/></a>;})}</div></details></section>
