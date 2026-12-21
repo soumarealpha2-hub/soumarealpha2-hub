@@ -26,6 +26,7 @@ export function Home({onTour}:{onTour:()=>void}){
     <div className="fs-direct-work" aria-labelledby="fs-direct-work-title">
      <h2 id="fs-direct-work-title">Choose the work you want to try</h2>
      <div className="fs-work-link-list">
+      <a href="/workshop.html"><span>Career workshop</span><strong>Compare all five roles and save your results</strong><ArrowRight size={16} aria-hidden="true"/></a>
       <a href="#start/desk"><span>Sales &amp; Trading Operations</span><strong>Find out why two trade records disagree</strong><ArrowRight size={16} aria-hidden="true"/></a>
       <a href="#simulations/banking"><span>Investment Banking</span><strong>Figure out what a business is worth</strong><ArrowRight size={16} aria-hidden="true"/></a>
       <a href="#simulations/accounting"><span>Accounting</span><strong>Record a sale in the books</strong><ArrowRight size={16} aria-hidden="true"/></a>
